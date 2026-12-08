@@ -1,5 +1,11 @@
 # @cypherock/sdk-app-exchange
 
+## 1.2.0
+
+### Minor Changes
+
+- [#194](https://github.com/Cypherock/sdk/pull/194) [`fda3a25`](https://github.com/Cypherock/sdk/commit/fda3a25dfaa57fb8a04e2489e2d372a76707ce68) Thanks [@Keyur279](https://github.com/Keyur279)! - Add initiatePrivateSend and attestRecipient operations for Private Send
+
 ## 1.1.2
 
 ### Patch Changes
