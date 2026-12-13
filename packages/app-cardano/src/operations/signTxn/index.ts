@@ -16,6 +16,7 @@ import {
   OperationHelper,
   logger as rootLogger,
   assertDerivationScheme,
+  assertSigningPaths,
 } from '../../utils';
 import { ISignTxnParams, ISignTxnResult, SignTxnEvent } from './types';
 
@@ -35,11 +36,7 @@ export const signTxn = async (
     typeof params.txn.txnDataHex === 'string',
     'txn.raw_data_hex should be a string',
   );
-  assert(params.derivationPath, 'derivationPath should be defined');
-  assert(
-    params.derivationPath.length > 2,
-    'derivationPath should be greater than 2',
-  );
+  assertSigningPaths(params.derivationPaths);
   assertDerivationScheme(params.derivationScheme);
 
   await sdk.checkAppCompatibility(APP_VERSION);
@@ -64,7 +61,7 @@ export const signTxn = async (
   await helper.sendQuery({
     initiate: {
       walletId: params.walletId,
-      derivationPath: params.derivationPath,
+      derivationPaths: params.derivationPaths.map(path => ({ path })),
       transactionSize: txnBytes.length,
       derivationScheme: params.derivationScheme,
     },
@@ -76,17 +73,20 @@ export const signTxn = async (
 
   await helper.sendInChunks(txnBytes, 'txnData', 'dataAccepted');
 
-  await helper.sendQuery({
-    signature: {},
-  });
-  const result = await helper.waitForResult();
-  assertOrThrowInvalidResult(result.signature);
+  // one signature per path, each answering its own request
+  const signatures: string[] = [];
+  while (signatures.length < params.derivationPaths.length) {
+    await helper.sendQuery({
+      signature: {},
+    });
+    const result = await helper.waitForResult();
+    assertOrThrowInvalidResult(result.signature);
+    signatures.push(uint8ArrayToHex(result.signature.signature));
+  }
 
   forceStatusUpdate(SignTxnEvent.PIN_CARD);
 
-  const signature = uint8ArrayToHex(result.signature.signature);
-
   return {
-    signature,
+    signatures,
   };
 };

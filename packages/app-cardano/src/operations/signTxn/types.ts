@@ -18,12 +18,17 @@ export interface ISignTxnParams {
   onEvent?: SignTxnEventHandler;
 
   walletId: Uint8Array;
-  derivationPath: number[];
+  /**
+   * one per signing key, `m/1852'/1815'/account'/chain/index`, all of the same
+   * account and without repeats
+   */
+  derivationPaths: number[][];
   /** root key scheme (CIP-3), Icarus or Ledger */
   derivationScheme: DerivationScheme;
   txn: IUnsignedTransaction;
 }
 
 export interface ISignTxnResult {
-  signature: string;
+  /** hex, in the order of `derivationPaths` */
+  signatures: string[];
 }
