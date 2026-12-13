@@ -1,3 +1,4 @@
+import { DerivationScheme } from '../../proto/generated/types';
 import { GetPublicKeysEventHandler } from '../runGetPublicKeys/types';
 
 export interface IGetUserVerifiedPublicKeyParams {
@@ -5,6 +6,8 @@ export interface IGetUserVerifiedPublicKeyParams {
 
   walletId: Uint8Array;
   derivationPath: number[];
+  /** root key scheme (CIP-3), Icarus or Ledger */
+  derivationScheme: DerivationScheme;
 }
 
 export interface IGetUserVerifiedPublicKeyResult {

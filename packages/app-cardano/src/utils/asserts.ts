@@ -1,6 +1,6 @@
 import { DeviceAppError, DeviceAppErrorType } from '@cypherock/sdk-interfaces';
 import { assert } from '@cypherock/sdk-utils';
-import { ICommonError } from '../proto/generated/types';
+import { DerivationScheme, ICommonError } from '../proto/generated/types';
 
 export function assertOrThrowInvalidResult<T>(
   condition: T,
@@ -8,6 +8,14 @@ export function assertOrThrowInvalidResult<T>(
   assert(
     condition,
     new DeviceAppError(DeviceAppErrorType.INVALID_MSG_FROM_DEVICE),
+  );
+}
+
+export function assertDerivationScheme(scheme: DerivationScheme) {
+  assert(
+    scheme === DerivationScheme.DERIVATION_SCHEME_ICARUS ||
+      scheme === DerivationScheme.DERIVATION_SCHEME_LEDGER,
+    'derivationScheme should be icarus or ledger',
   );
 }
 

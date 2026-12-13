@@ -21,6 +21,7 @@ export const runGetPublicKeysOnDevice = async (
     initiate: {
       walletId: params.walletId,
       derivationPaths: params.derivationPaths,
+      derivationScheme: params.derivationScheme,
     },
   });
 

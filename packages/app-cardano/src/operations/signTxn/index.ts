@@ -15,6 +15,7 @@ import {
   assertOrThrowInvalidResult,
   OperationHelper,
   logger as rootLogger,
+  assertDerivationScheme,
 } from '../../utils';
 import { ISignTxnParams, ISignTxnResult, SignTxnEvent } from './types';
 
@@ -39,6 +40,7 @@ export const signTxn = async (
     params.derivationPath.length > 2,
     'derivationPath should be greater than 2',
   );
+  assertDerivationScheme(params.derivationScheme);
 
   await sdk.checkAppCompatibility(APP_VERSION);
 
@@ -64,6 +66,7 @@ export const signTxn = async (
       walletId: params.walletId,
       derivationPath: params.derivationPath,
       transactionSize: txnBytes.length,
+      derivationScheme: params.derivationScheme,
     },
   });
 

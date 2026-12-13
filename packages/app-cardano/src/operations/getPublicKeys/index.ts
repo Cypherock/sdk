@@ -9,7 +9,11 @@ import {
   GetPublicKeysStatus,
   SeedGenerationStatus,
 } from '../../proto/generated/types';
-import { OperationHelper, logger as rootLogger } from '../../utils';
+import {
+  OperationHelper,
+  logger as rootLogger,
+  assertDerivationScheme,
+} from '../../utils';
 import { runGetPublicKeysOnDevice } from '../runGetPublicKeys';
 import {
   IGetPublicKeysParams,
@@ -37,6 +41,7 @@ export const getPublicKeys = async (
     ),
     'derivationPaths should be equal to 5',
   );
+  assertDerivationScheme(params.derivationScheme);
 
   await sdk.checkAppCompatibility(APP_VERSION);
 

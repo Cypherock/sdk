@@ -1,3 +1,5 @@
+import { DerivationScheme } from '../../proto/generated/types';
+
 export enum SignTxnEvent {
   INIT = 0,
   CONFIRM = 1,
@@ -17,6 +19,8 @@ export interface ISignTxnParams {
 
   walletId: Uint8Array;
   derivationPath: number[];
+  /** root key scheme (CIP-3), Icarus or Ledger */
+  derivationScheme: DerivationScheme;
   txn: IUnsignedTransaction;
 }
 
