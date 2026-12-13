@@ -17,6 +17,7 @@ import {
   logger as rootLogger,
   assertDerivationScheme,
   assertSigningPaths,
+  assertChangeOutput,
 } from '../../utils';
 import { ISignTxnParams, ISignTxnResult, SignTxnEvent } from './types';
 
@@ -37,6 +38,9 @@ export const signTxn = async (
     'txn.raw_data_hex should be a string',
   );
   assertSigningPaths(params.derivationPaths);
+  if (params.change) {
+    assertChangeOutput(params.change, params.derivationPaths[0]);
+  }
   assertDerivationScheme(params.derivationScheme);
 
   await sdk.checkAppCompatibility(APP_VERSION);
@@ -62,6 +66,7 @@ export const signTxn = async (
     initiate: {
       walletId: params.walletId,
       derivationPaths: params.derivationPaths.map(path => ({ path })),
+      change: params.change,
       transactionSize: txnBytes.length,
       derivationScheme: params.derivationScheme,
     },

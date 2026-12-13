@@ -54,6 +54,33 @@ export function assertSigningPaths(paths: number[][]) {
   );
 }
 
+/**
+ * The checks the device makes on the change output: a 5 level path of the
+ * signing account on the external or internal chain.
+ */
+export function assertChangeOutput(
+  change: { outputIndex: number; path: number[] },
+  signingPath: number[],
+) {
+  assert(
+    Number.isInteger(change.outputIndex) && change.outputIndex >= 0,
+    'change.outputIndex should be a non-negative integer',
+  );
+  const { path } = change;
+  assert(
+    path.length === 5 &&
+      path.slice(0, 3).every(i => i >= HARDENED) &&
+      (path[3] === 0 || path[3] === 1) &&
+      path[4] >= 0 &&
+      path[4] < HARDENED,
+    'change.path should be an external or internal address path',
+  );
+  assert(
+    path[2] === signingPath[2],
+    'change.path should be of the signing account',
+  );
+}
+
 export function parseCommonError(error?: ICommonError) {
   if (error === undefined) return;
 
