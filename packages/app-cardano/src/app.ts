@@ -31,6 +31,12 @@ export class CardanoApp {
     );
   }
 
+  public async getAccountXpubs(params: operations.IGetAccountXpubsParams) {
+    return this.sdk.runOperation(() =>
+      operations.getAccountXpubs(this.sdk, params),
+    );
+  }
+
   public async signTxn(params: operations.ISignTxnParams) {
     return this.sdk.runOperation(() => operations.signTxn(this.sdk, params));
   }
