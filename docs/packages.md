@@ -48,6 +48,13 @@ Package name: [`@cypherock/sdk-hw-serialport`](../cypherock-sdk-hw-serialport)
 
 - Used to update the firmware of the Cypherock X1 Hardware Vault
 
+### 1.4. [HW TCP](../cypherock-sdk-hw-tcp)
+
+Package name: [`@cypherock/sdk-hw-tcp`](../cypherock-sdk-hw-tcp)
+
+- This package allows you to connect with the Cypherock X1 emulator over TCP. It is
+  meant for development and testing only.
+
 ## 2. SDK Applications
 
 These packages will allow you to invoke operations on the Cypherock X1 Vault.

@@ -42,6 +42,7 @@ Before you get started, please make sure you have the following setup -
 │   └── core                # Handles low level communication protocol necessary for device communication
 │   └── hw-hid              # Handles device connection with HID protocol
 │   └── hw-serialport       # Handles device connection with SerialPort protocol
+│   └── hw-tcp              # Handles connection with the X1 emulator over TCP
 │   └── hw-webusb           # Handles device connection with WebUSB protocol
 │   └── interfaces          # Contains common interfaces between other packages
 │   └── util-*              # Common utilities shared between packages

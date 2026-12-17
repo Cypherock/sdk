@@ -17,6 +17,7 @@ const packages = {
   'packages/core': [...commonTSFolders, 'src/encoders/proto/generated'],
   'packages/hw-hid': [...commonTSFolders],
   'packages/hw-serialport': [...commonTSFolders],
+  'packages/hw-tcp': [...commonTSFolders],
   'packages/hw-webusb': [...commonTSFolders],
   'packages/interfaces': [...commonTSFolders, 'src/proto/generated'],
   'packages/util': [...commonTSFolders],
