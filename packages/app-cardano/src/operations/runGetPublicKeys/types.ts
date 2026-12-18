@@ -1,4 +1,7 @@
-import { IGetPublicKeysDerivationPath } from '../../proto/generated/types';
+import {
+  DerivationScheme,
+  IGetPublicKeysDerivationPath,
+} from '../../proto/generated/types';
 
 export enum GetPublicKeysEvent {
   INIT = 0,
@@ -16,6 +19,8 @@ export interface IGetPublicKeysParams {
 
   walletId: Uint8Array;
   derivationPaths: IGetPublicKeysDerivationPath[];
+  /** root key scheme (CIP-3), Icarus or Ledger */
+  derivationScheme: DerivationScheme;
 }
 
 export interface IGetPublicKeysResult {

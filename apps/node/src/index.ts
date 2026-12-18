@@ -12,6 +12,7 @@ import { setBitcoinJSLib } from '@cypherock/sdk-app-btc';
 import { setEthersLib } from '@cypherock/sdk-app-evm';
 import { setNearApiJs } from '@cypherock/sdk-app-near';
 import { setSolanaWeb3 } from '@cypherock/sdk-app-solana';
+import { CardanoApp } from '@cypherock/sdk-app-cardano'
 import { ethers } from 'ethers';
 import { createServiceLogger } from './logger';
 
@@ -36,14 +37,46 @@ const run = async () => {
   const managerApp = await ManagerApp.create(connection);
 
   const deviceInfo = await managerApp.getDeviceInfo();
-
   console.log(deviceInfo);
 
-  await managerApp.authDevice();
+  const wallets = await managerApp.getWallets();
+  console.log(wallets);
 
-  await managerApp.trainCard({ onWallets: async () => true });
+  const cardanoApp = await CardanoApp.create(connection);
 
-  await managerApp.authCard();
+  console.log(`Retrieving wallet information, you will be prompted for permission.`);
+  console.log(`Found ${wallets.walletList.length} wallet(s):`);
+
+  for (const w of wallets.walletList) {
+    const result = await cardanoApp.getUserVerifiedPublicKey({
+      walletId: w.id,
+
+      // CIP-1852 payment path: m/1852'/1815'/account'/0/index
+      // Only the payment path is sent; the device derives the stake key
+      // (m/1852'/1815'/account'/2/0) itself and returns both.
+      derivationPath: [
+        0x80000000 + 1852,
+        0x80000000 + 1815,
+        0x80000000 + 0 /* account */,
+        0,
+        0 /* address index */,
+      ]
+    })
+
+    console.log(`\t${w.name}:`);
+    console.log(`\t - ID: ${Buffer.from(w.id).toString('hex').toUpperCase()}`);
+    console.log(`\t - Payment public key: ${result.publicKey.payment}`);
+    console.log(`\t - Stake public key:   ${result.publicKey.stake}`);
+    console.log(`\t - Payment address:    ${result.address.payment}`);
+    console.log(`\t - Stake address:      ${result.address.stake}`);
+  }
+
+  cardanoApp.destroy();
+  managerApp.destroy();
+
+  // await managerApp.authDevice();
+  // await managerApp.trainCard({ onWallets: async () => true });
+  // await managerApp.authCard();
 
   // await managerApp.updateFirmware({
   //   getDevices: async () => [

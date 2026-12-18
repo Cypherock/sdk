@@ -9,7 +9,11 @@ import {
   GetPublicKeysStatus,
   SeedGenerationStatus,
 } from '../../proto/generated/types';
-import { OperationHelper, logger as rootLogger } from '../../utils';
+import {
+  OperationHelper,
+  logger as rootLogger,
+  assertDerivationScheme,
+} from '../../utils';
 import { runGetPublicKeysOnDevice } from '../runGetPublicKeys';
 import { GetPublicKeysEvent } from '../types';
 import {
@@ -32,6 +36,7 @@ export const getUserVerifiedPublicKey = async (
     params.derivationPath.length === 5,
     'derivationPath should be equal to 5',
   );
+  assertDerivationScheme(params.derivationScheme);
 
   await sdk.checkAppCompatibility(APP_VERSION);
 
@@ -55,9 +60,11 @@ export const getUserVerifiedPublicKey = async (
     {
       walletId: params.walletId,
       derivationPaths: [{ path: params.derivationPath }],
+      derivationScheme: params.derivationScheme,
       onEvent: params.onEvent,
     },
     forceStatusUpdate,
+    true,
   );
 
   return {

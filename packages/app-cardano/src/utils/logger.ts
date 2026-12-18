@@ -5,7 +5,7 @@ import {
   updateLoggerObject,
 } from '@cypherock/sdk-utils';
 
-export const loggerServiceName = 'sdk-app-canton';
+export const loggerServiceName = 'sdk-app-cardano';
 
 export const logger: ILogger = {
   ...createDefaultConsoleLogger(loggerServiceName),
