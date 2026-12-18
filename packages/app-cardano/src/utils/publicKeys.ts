@@ -18,6 +18,9 @@ const PAYMENT_BECH32_PREFIX =
 
 /**
  * @brief Derive payment address for cardano network
+ * @details Base address, CIP-19 header type 0 (payment key hash, stake key
+ * hash): https://cips.cardano.org/cip/CIP-0019
+ * Bech32 prefix: https://cips.cardano.org/cip/CIP-0005
  *
  * @param paymentPublicKey  Payment derivation public key
  * @param stakePublicKey    Stake derivation public key
@@ -45,6 +48,9 @@ export const derivePaymentAddress = (
 
 /**
  * @brief Derive stake address for cardano network
+ * @details Reward address, CIP-19 header type 14 (stake key hash):
+ * https://cips.cardano.org/cip/CIP-0019
+ * Bech32 prefix: https://cips.cardano.org/cip/CIP-0005
  *
  * @param stakePublicKey    Stake derivation public key
  *
