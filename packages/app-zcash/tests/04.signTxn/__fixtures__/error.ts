@@ -7,6 +7,7 @@ import { hexToUint8Array } from '@cypherock/sdk-utils';
 import { ISignTxnTestCase } from './types';
 import { queryToUint8Array } from '../__helpers__';
 import {
+  confirmationResult,
   initiateQuery,
   inputQuery,
   ironwoodBundle,
@@ -38,7 +39,7 @@ const withUserRejection: ISignTxnTestCase = {
     ...outputQueries(v5Params),
   ],
   results: [
-    result('Confirmation', { confirmation: {} }),
+    confirmationResult,
     result('Metadata accepted', { metaAccepted: {} }),
     result('Input accepted', { inputAccepted: {} }),
     result('Output 0 accepted', { outputAccepted: {} }),
@@ -47,6 +48,20 @@ const withUserRejection: ISignTxnTestCase = {
   errorInstance: DeviceAppError,
   errorMessage:
     deviceAppErrorTypeDetails[DeviceAppErrorType.USER_REJECTION].message,
+};
+
+// the device answers metadata with corrupt data when the branch id signature is wrong
+const withBadBranchIdSignature: ISignTxnTestCase = {
+  name: 'With rejected branch id signature',
+  params: v5Params,
+  queries: [initiateQuery, metaQuery(v5Params)],
+  results: [
+    confirmationResult,
+    result('error', { commonError: { corruptData: 1 } }),
+  ],
+  errorInstance: DeviceAppError,
+  errorMessage:
+    deviceAppErrorTypeDetails[DeviceAppErrorType.CORRUPT_DATA].message,
 };
 
 const bundle = hexToUint8Array(ironwoodBundle);
@@ -82,7 +97,7 @@ const withRejectedBundle: ISignTxnTestCase = {
     })),
   ],
   results: [
-    result('Confirmation', { confirmation: {} }),
+    confirmationResult,
     result('Metadata accepted', { metaAccepted: {} }),
     result('Input accepted', { inputAccepted: {} }),
     result('Output accepted', { outputAccepted: {} }),
@@ -103,6 +118,7 @@ const withRejectedBundle: ISignTxnTestCase = {
 const error: ISignTxnTestCase[] = [
   withUnknownError,
   withUserRejection,
+  withBadBranchIdSignature,
   withRejectedBundle,
 ];
 

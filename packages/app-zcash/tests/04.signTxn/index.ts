@@ -1,8 +1,16 @@
 import { MockDeviceConnection } from '@cypherock/sdk-interfaces';
-import { afterEach, beforeEach, describe, expect, test } from '@jest/globals';
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  jest,
+  test,
+} from '@jest/globals';
 
 import { clearMocks, expectMockCalls, setupMocks } from './__helpers__';
 import fixtures from './__fixtures__';
+import { nonce } from './__fixtures__/common';
 
 import { ZcashApp } from '../../src';
 
@@ -25,12 +33,18 @@ describe('zcashApp.signTxn', () => {
     fixtures.valid.forEach(testCase => {
       test(testCase.name, async () => {
         const onEvent = setupMocks(testCase);
+        const getBranchIdSignature = jest.fn(
+          testCase.params.getBranchIdSignature,
+        );
 
         const output = await zcashApp.signTxn({
           ...testCase.params,
           onEvent,
+          getBranchIdSignature,
         });
         expect(output).toEqual(testCase.output);
+        expect(getBranchIdSignature).toHaveBeenCalledTimes(1);
+        expect(getBranchIdSignature).toHaveBeenCalledWith(nonce);
 
         expectMockCalls(testCase);
       });

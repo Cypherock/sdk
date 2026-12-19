@@ -49,6 +49,12 @@ export interface ISignTxnParams {
   walletId: Uint8Array;
   derivationPath: number[]; // account: m/44'/133'/0'
   txn: IUnsignedTransaction;
+  /**
+   * Called once per signing session with the 32 byte nonce the device issued.
+   * Must return the server's 64 byte raw r ‖ s signature over
+   * "zec-bid/v1" ‖ txn.consensusBranchId (4 bytes BE) ‖ nonce.
+   */
+  getBranchIdSignature: (nonce: Uint8Array) => Promise<Uint8Array>;
 }
 
 export interface ISignTxnResult {

@@ -4,7 +4,7 @@ import {
   deviceAppErrorTypeDetails,
 } from '@cypherock/sdk-interfaces';
 import { ISignTxnTestCase } from './types';
-import { initiateQuery, v5Params } from './common';
+import { initiateQuery, result, v5Params } from './common';
 
 const commonParams = {
   params: v5Params,
@@ -38,6 +38,18 @@ const invalidData: ISignTxnTestCase[] = [
     name: 'Empty response data',
     ...commonParams,
     results: [{ name: 'error', data: new Uint8Array([]) }],
+  },
+  {
+    name: 'Confirmation without nonce',
+    ...commonParams,
+    results: [result('Confirmation', { confirmation: {} })],
+  },
+  {
+    name: 'Confirmation with 31 byte nonce',
+    ...commonParams,
+    results: [
+      result('Confirmation', { confirmation: { nonce: new Uint8Array(31) } }),
+    ],
   },
 ];
 

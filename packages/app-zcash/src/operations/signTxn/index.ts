@@ -34,6 +34,10 @@ const assertSignTxnParams = (params: ISignTxnParams) => {
     'derivationPath should be of depth 3',
   );
   assert(params.txn, 'txn should be defined');
+  assert(
+    typeof params.getBranchIdSignature === 'function',
+    'getBranchIdSignature should be defined',
+  );
 
   const { txn } = params;
   assert(
@@ -111,7 +115,16 @@ export const signTxn = async (
   });
   const { confirmation } = await helper.waitForResult();
   assertOrThrowInvalidResult(confirmation);
+  assertOrThrowInvalidResult(confirmation.nonce.length === 32);
   forceStatusUpdate(SignTxnEvent.CONFIRM);
+
+  const consensusBranchIdSignature = await params.getBranchIdSignature(
+    confirmation.nonce,
+  );
+  assert(
+    consensusBranchIdSignature?.length === 64,
+    'getBranchIdSignature should return 64 bytes',
+  );
 
   await helper.sendQuery({
     meta: {
@@ -124,6 +137,7 @@ export const signTxn = async (
       shieldedOutputCount: shieldedOutputs.length,
       ironwoodBundleSize: ironwoodBundle.length,
       sighash: SIGHASH_ALL,
+      consensusBranchIdSignature,
     },
   });
   const { metaAccepted } = await helper.waitForResult();

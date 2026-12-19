@@ -17,6 +17,9 @@ const toScript = '76a9142cb7f4bf3b382616079c702b01a24ad66abb88c188ac';
 export const signature =
   '30440220345a434afb0300aff5450a32f287ab97c38defe950bba6cb60bba9737972bd81022075ee65baf8526b28e22746c53b8377db2bbb2ac2612d813e00147bb9176fdb45';
 
+export const nonce = new Uint8Array(32).map((_, i) => i + 1);
+export const branchIdSignature = new Uint8Array(64).map((_, i) => 0xff - i);
+
 // 2 full 2048 byte chunks and 1 partial chunk
 export const ironwoodBundle = 'ab'.repeat(4500);
 
@@ -48,6 +51,7 @@ export const v5Params: ISignTxnParams = {
       },
     ],
   },
+  getBranchIdSignature: async () => branchIdSignature,
 };
 
 export const shieldedOutput = {
@@ -59,8 +63,7 @@ export const shieldedOutput = {
 };
 
 export const v6Params: ISignTxnParams = {
-  walletId,
-  derivationPath: accountPath,
+  ...v5Params,
   txn: {
     ...v5Params.txn,
     version: 6,
@@ -98,6 +101,7 @@ export const metaQuery = (params: ISignTxnParams) => ({
         shieldedOutputCount: params.txn.shieldedOutputs?.length ?? 0,
         ironwoodBundleSize: (params.txn.ironwoodBundle?.length ?? 0) / 2,
         sighash: 1,
+        consensusBranchIdSignature: branchIdSignature,
       },
     },
   }),
@@ -152,4 +156,8 @@ export const shieldedOutputQuery = {
 export const result = (name: string, signTxn: any) => ({
   name,
   data: resultToUint8Array({ signTxn }),
+});
+
+export const confirmationResult = result('Confirmation', {
+  confirmation: { nonce },
 });

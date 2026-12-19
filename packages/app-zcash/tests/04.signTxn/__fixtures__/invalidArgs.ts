@@ -1,5 +1,11 @@
 import { ISignTxnTestCase } from './types';
-import { shieldedOutput, v5Params, v6Params } from './common';
+import {
+  confirmationResult,
+  initiateQuery,
+  shieldedOutput,
+  v5Params,
+  v6Params,
+} from './common';
 
 const commonParams = {
   queries: [{ name: 'empty', data: new Uint8Array([]) }],
@@ -113,6 +119,21 @@ const invalidArgs: ISignTxnTestCase[] = [
       },
     } as any,
   },
+  {
+    name: 'No getBranchIdSignature',
+    ...commonParams,
+    params: { ...v5Params, getBranchIdSignature: undefined } as any,
+  },
+  ...[63, 65].map(length => ({
+    name: `getBranchIdSignature returns ${length} bytes`,
+    ...commonParams,
+    queries: [initiateQuery],
+    results: [confirmationResult],
+    params: {
+      ...v5Params,
+      getBranchIdSignature: async () => new Uint8Array(length),
+    },
+  })),
 ];
 
 export default invalidArgs;

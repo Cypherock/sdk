@@ -2,6 +2,7 @@ import { hexToUint8Array } from '@cypherock/sdk-utils';
 import { ISignTxnTestCase } from './types';
 import { queryToUint8Array } from '../__helpers__';
 import {
+  confirmationResult,
   initiateQuery,
   inputQuery,
   ironwoodBundle,
@@ -28,7 +29,7 @@ const transparentTxn: ISignTxnTestCase = {
     },
   ],
   results: [
-    result('Confirmation', { confirmation: {} }),
+    confirmationResult,
     result('Metadata accepted', { metaAccepted: {} }),
     result('Input accepted', { inputAccepted: {} }),
     result('Output 0 accepted', { outputAccepted: {} }),
@@ -78,7 +79,7 @@ const shieldedTxn: ISignTxnTestCase = {
     },
   ],
   results: [
-    result('Confirmation', { confirmation: {} }),
+    confirmationResult,
     result('Metadata accepted', { metaAccepted: {} }),
     result('Input accepted', { inputAccepted: {} }),
     result('Output accepted', { outputAccepted: {} }),
