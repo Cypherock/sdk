@@ -120,6 +120,7 @@ export const signTxn = async (
 
   const consensusBranchIdSignature = await params.getBranchIdSignature(
     confirmation.nonce,
+    confirmation.keyIndex,
   );
   assert(
     consensusBranchIdSignature?.length === 64,

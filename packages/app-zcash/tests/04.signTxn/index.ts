@@ -10,7 +10,7 @@ import {
 
 import { clearMocks, expectMockCalls, setupMocks } from './__helpers__';
 import fixtures from './__fixtures__';
-import { nonce } from './__fixtures__/common';
+import { keyIndex, nonce } from './__fixtures__/common';
 
 import { ZcashApp } from '../../src';
 
@@ -44,7 +44,7 @@ describe('zcashApp.signTxn', () => {
         });
         expect(output).toEqual(testCase.output);
         expect(getBranchIdSignature).toHaveBeenCalledTimes(1);
-        expect(getBranchIdSignature).toHaveBeenCalledWith(nonce);
+        expect(getBranchIdSignature).toHaveBeenCalledWith(nonce, keyIndex);
 
         expectMockCalls(testCase);
       });

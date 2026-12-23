@@ -18,6 +18,8 @@ export const signature =
   '30440220345a434afb0300aff5450a32f287ab97c38defe950bba6cb60bba9737972bd81022075ee65baf8526b28e22746c53b8377db2bbb2ac2612d813e00147bb9176fdb45';
 
 export const nonce = new Uint8Array(32).map((_, i) => i + 1);
+// nonzero, so tests prove the device value is passed through and not defaulted
+export const keyIndex = 3;
 export const branchIdSignature = new Uint8Array(64).map((_, i) => 0xff - i);
 
 // 2 full 2048 byte chunks and 1 partial chunk
@@ -159,5 +161,5 @@ export const result = (name: string, signTxn: any) => ({
 });
 
 export const confirmationResult = result('Confirmation', {
-  confirmation: { nonce },
+  confirmation: { nonce, keyIndex },
 });
