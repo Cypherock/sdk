@@ -1,5 +1,26 @@
 # browser-test
 
+## 0.0.47
+
+### Patch Changes
+
+- Updated dependencies [[`aea7a54`](https://github.com/Cypherock/sdk/commit/aea7a540ad5d5ea6e0430459adf65e8b458f7936)]:
+  - @cypherock/sdk-app-btc@0.1.4
+
+## 0.0.46
+
+### Patch Changes
+
+- Updated dependencies [[`77e7f72`](https://github.com/Cypherock/sdk/commit/77e7f720d11845be8cb1a15cf37ef14175b15d21)]:
+  - @cypherock/sdk-app-manager@0.0.37
+
+## 0.0.45
+
+### Patch Changes
+
+- Updated dependencies [[`a3085fb`](https://github.com/Cypherock/sdk/commit/a3085fb11b8684e3bc593057c6bcf5a3848ffef2)]:
+  - @cypherock/sdk-app-manager@0.0.36
+
 ## 0.0.44
 
 ### Patch Changes

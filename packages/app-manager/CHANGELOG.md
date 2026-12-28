@@ -1,5 +1,17 @@
 # @cypherock/sdk-app-manager
 
+## 0.0.37
+
+### Patch Changes
+
+- [#181](https://github.com/Cypherock/sdk/pull/181) [`77e7f72`](https://github.com/Cypherock/sdk/commit/77e7f720d11845be8cb1a15cf37ef14175b15d21) Thanks [@muzaffarbhat07](https://github.com/muzaffarbhat07)! - Fixes device auth issue in multivariant firmware
+
+## 0.0.36
+
+### Patch Changes
+
+- [#158](https://github.com/Cypherock/sdk/pull/158) [`a3085fb`](https://github.com/Cypherock/sdk/commit/a3085fb11b8684e3bc593057c6bcf5a3848ffef2) Thanks [@cy-utkarshM](https://github.com/cy-utkarshM)! - Adds variant support to firmware version
+
 ## 0.0.35
 
 ### Patch Changes
