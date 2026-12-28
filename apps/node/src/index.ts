@@ -12,7 +12,7 @@ import { setBitcoinJSLib } from '@cypherock/sdk-app-btc';
 import { setEthersLib } from '@cypherock/sdk-app-evm';
 import { setNearApiJs } from '@cypherock/sdk-app-near';
 import { setSolanaWeb3 } from '@cypherock/sdk-app-solana';
-import { CardanoApp, DerivationScheme } from '@cypherock/sdk-app-cardano'
+import { CardanoApp, DerivationScheme } from '@cypherock/sdk-app-cardano';
 import { ethers } from 'ethers';
 import { createServiceLogger } from './logger';
 
@@ -44,7 +44,9 @@ const run = async () => {
 
   const cardanoApp = await CardanoApp.create(connection);
 
-  console.log(`Retrieving wallet information, you will be prompted for permission.`);
+  console.log(
+    `Retrieving wallet information, you will be prompted for permission.`,
+  );
   console.log(`Found ${wallets.walletList.length} wallet(s):`);
 
   for (const w of wallets.walletList) {
@@ -61,7 +63,7 @@ const run = async () => {
         0,
         0 /* address index */,
       ],
-    })
+    });
 
     console.log(`\t${w.name}:`);
     console.log(`\t - ID: ${Buffer.from(w.id).toString('hex').toUpperCase()}`);
