@@ -12,7 +12,7 @@ import { setBitcoinJSLib } from '@cypherock/sdk-app-btc';
 import { setEthersLib } from '@cypherock/sdk-app-evm';
 import { setNearApiJs } from '@cypherock/sdk-app-near';
 import { setSolanaWeb3 } from '@cypherock/sdk-app-solana';
-import { CardanoApp } from '@cypherock/sdk-app-cardano'
+import { CardanoApp, DerivationScheme } from '@cypherock/sdk-app-cardano'
 import { ethers } from 'ethers';
 import { createServiceLogger } from './logger';
 
@@ -50,7 +50,7 @@ const run = async () => {
   for (const w of wallets.walletList) {
     const result = await cardanoApp.getUserVerifiedPublicKey({
       walletId: w.id,
-
+      derivationScheme: DerivationScheme.DERIVATION_SCHEME_ICARUS,
       // CIP-1852 payment path: m/1852'/1815'/account'/0/index
       // Only the payment path is sent; the device derives the stake key
       // (m/1852'/1815'/account'/2/0) itself and returns both.
@@ -60,7 +60,7 @@ const run = async () => {
         0x80000000 + 0 /* account */,
         0,
         0 /* address index */,
-      ]
+      ],
     })
 
     console.log(`\t${w.name}:`);
