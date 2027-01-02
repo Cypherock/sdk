@@ -1,5 +1,12 @@
 # nodejs-test
 
+## 0.2.9
+
+### Patch Changes
+
+- Updated dependencies [[`4e066ee`](https://github.com/Cypherock/sdk/commit/4e066ee26822608071e1c5174cc9efbdde43aecb)]:
+  - @cypherock/sdk-core@0.1.3
+
 ## 0.2.8
 
 ### Patch Changes

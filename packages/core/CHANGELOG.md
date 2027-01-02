@@ -1,5 +1,11 @@
 # @cypherock/sdk-core
 
+## 0.1.3
+
+### Patch Changes
+
+- [#201](https://github.com/Cypherock/sdk/pull/201) [`4e066ee`](https://github.com/Cypherock/sdk/commit/4e066ee26822608071e1c5174cc9efbdde43aecb) Thanks [@dankpool](https://github.com/dankpool)! - Increase the default bootloader ACK timeout for the first and last packets from 10 to 30 seconds, fixing BTL_0109 during firmware update on some devices
+
 ## 0.1.2
 
 ### Patch Changes
